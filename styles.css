@@ -1,0 +1,331 @@
+/* styles.css */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-controls {
+  margin: 1em;
+  display: flex;
+  gap: 1.25em;
+  row-gap: 0.9em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#toggle-theme,
+#toggle-button,
+#language-select {
+  font: inherit;
+  border: 1px solid #b9b9b9;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b1b1b;
+  padding: 0.5em 0.95em;
+  font-weight: 600;
+}
+
+#toggle-theme,
+#toggle-button {
+  cursor: pointer;
+}
+
+#toggle-theme:hover,
+#toggle-theme:focus-visible,
+#toggle-button:hover,
+#toggle-button:focus-visible,
+#language-select:hover,
+#language-select:focus-visible {
+  background: #f1f3f8;
+}
+
+#toggle-theme:focus-visible,
+#toggle-button:focus-visible,
+#language-select:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 2px;
+}
+
+.secondary-link {
+  color: #1b1b1b;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid #b9b9b9;
+  border-radius: 999px;
+  padding: 0.4em 0.85em;
+  background: #fff;
+}
+
+.secondary-link:hover,
+.secondary-link:focus-visible {
+  background: #f1f3f8;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9em;
+}
+
+.about-card {
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  padding: 0.85em;
+}
+
+.contact-note {
+  margin-top: 0.6em;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.suggest-cta {
+  display: inline-block;
+  margin-left: auto;
+  background: linear-gradient(135deg, #ff6a00, #ff2f6e);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.65em 1.2em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 18px rgba(255, 47, 110, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.suggest-cta:hover,
+.suggest-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(255, 47, 110, 0.45);
+  filter: saturate(1.08);
+}
+
+.suggest-cta:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .suggest-cta {
+    margin-left: 0;
+  }
+}
+
+form.suggestion-form {
+  display: grid;
+  gap: 0.8em;
+}
+
+form.suggestion-form label {
+  font-weight: 600;
+}
+
+form.suggestion-form input,
+form.suggestion-form textarea,
+form.suggestion-form select,
+form.suggestion-form button {
+  font: inherit;
+}
+
+form.suggestion-form input,
+form.suggestion-form textarea,
+form.suggestion-form select {
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+  padding: 0.6em;
+}
+
+form.suggestion-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-feedback {
+  margin-top: 0.6em;
+  font-weight: 600;
+}
+
+body.night-mode form.suggestion-form input,
+body.night-mode form.suggestion-form textarea,
+body.night-mode form.suggestion-form select {
+  background: #111;
+  color: #f1f1f1;
+  border-color: #4b4b4b;
+}
+
+body.night-mode .secondary-link {
+  color: #f1f1f1;
+  background: #1f1f1f;
+  border-color: #5a5a5a;
+}
+
+body.night-mode #toggle-theme,
+body.night-mode #toggle-button,
+body.night-mode #language-select {
+  color: #f1f1f1;
+  background: #1f1f1f;
+  border-color: #5a5a5a;
+}
+
+body.night-mode .secondary-link:hover,
+body.night-mode .secondary-link:focus-visible {
+  background: #2a2a2a;
+}
+
+body.night-mode #toggle-theme:hover,
+body.night-mode #toggle-theme:focus-visible,
+body.night-mode #toggle-button:hover,
+body.night-mode #toggle-button:focus-visible,
+body.night-mode #language-select:hover,
+body.night-mode #language-select:focus-visible {
+  background: #2a2a2a;
+}
+
+body.night-mode .about-card {
+  background: #1f1f1f;
+  border-color: #3e3e3e;
+}
+
+body.night-mode .contact-note {
+  color: #cfcfcf;
+}
+
+body.night-mode {
+  background-color: #181818;
+  color: #f1f1f1;
+}
+
+body.night-mode header,
+body.night-mode footer,
+body.night-mode section {
+  background-color: #222;
+  color: #f1f1f1;
+}
+
+body.night-mode .pelicula-card {
+  background: #232323;
+  color: #f1f1f1;
+}
+
+body.night-mode .pelicula-card h3,
+body.night-mode .pelicula-card p {
+  color: #f1f1f1;
+}
+
+body.night-mode section h2 {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+header, footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 1em 0;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1em 0;
+  background-color: #222;
+  color: white;
+}
+
+footer a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.grid-peliculas {
+  display: flex;
+  flex-wrap: nowrap; /* Evita que las tarjetas se envuelvan */
+  gap: 1em; /* Espaciado entre las tarjetas */
+  justify-content: flex-start; /* Alinea las tarjetas al inicio */
+  overflow-x: auto; /* Permite desplazamiento horizontal */
+  scroll-behavior: smooth; /* Desplazamiento suave */
+  padding: 1em; /* Añade espacio interno para evitar cortes */
+}
+
+.pelicula-card {
+  flex: 0 0 auto; /* Asegura que las tarjetas no se reduzcan ni se expandan */
+  width: 200px; /* Ancho fijo para todas las tarjetas */
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  overflow: hidden;
+}
+
+.pelicula-card img {
+  width: 100%;
+  height: auto;
+}
+
+.pelicula-card h3 {
+  margin: 0.5em 0;
+}
+
+.pelicula-card p {
+  margin-bottom: 0.5em;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+  margin: 1em 0;
+}
+
+.video-container iframe,
+.video-container video {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+section {
+  margin: 2em auto;
+  max-width: 800px;
+  padding: 1em;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+  border-bottom: 2px solid #222;
+  padding-bottom: 0.5em;
+  margin-bottom: 1em;
+  color: #333;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  margin: 0.5em 0;
+}
+
+blockquote {
+  font-style: italic;
+  color: #555;
+  border-left: 4px solid #ccc;
+  padding-left: 1em;
+  margin: 1em 0;
+}

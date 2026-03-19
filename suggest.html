@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggest a movie</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="page-title">Suggest a movie</h1>
+  </header>
+
+  <nav class="top-controls" aria-label="Page controls">
+    <button id="toggle-theme">Night mode</button>
+  </nav>
+
+  <main id="main-content">
+
+  <section>
+    <h2 id="form-title">Movie suggestion form</h2>
+    <form id="movie-form" class="suggestion-form">
+      <label id="label-movie-title" for="movie-title">Movie title</label>
+      <input id="movie-title" name="movieTitle" required>
+
+      <label id="label-year" for="year">Year</label>
+      <input id="year" name="year" type="number" min="1900" max="2099" required>
+
+      <label id="label-genre" for="genre">Genre</label>
+      <input id="genre" name="genre" required>
+
+      <label id="label-reason" for="reason">Why should we add it?</label>
+      <textarea id="reason" name="reason" minlength="20" required></textarea>
+
+      <label id="label-trailer" for="trailer-url">Trailer URL (optional)</label>
+      <input id="trailer-url" name="trailerUrl" type="url">
+
+      <label id="label-email" for="email">Email (optional)</label>
+      <input id="email" name="email" type="email">
+
+      <label>
+        <input id="privacy" name="privacy" type="checkbox" required>
+        <span id="privacy-text">I accept the privacy policy</span>
+      </label>
+
+      <button id="submit-button" type="submit">Send suggestion</button>
+    </form>
+    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="back-link" href="index.html">&#171; Back to home</a></p>
+    <p id="footer-text">&copy; 2026 University Film Club</p>
+  </footer>
+
+  <script>
+    const pageTitle = document.getElementById('page-title');
+    const formTitle = document.getElementById('form-title');
+    const backLink = document.getElementById('back-link');
+    const submitButton = document.getElementById('submit-button');
+    const feedback = document.getElementById('form-feedback');
+    const footerText = document.getElementById('footer-text');
+    const themeButton = document.getElementById('toggle-theme');
+
+    const texts = {
+      en: {
+        pageTitle: 'Suggest a movie',
+        formTitle: 'Movie suggestion form',
+        back: 'Back to home',
+        labelMovieTitle: 'Movie title',
+        labelYear: 'Year',
+        labelGenre: 'Genre',
+        labelReason: 'Why should we add it?',
+        labelTrailer: 'Trailer URL (optional)',
+        labelEmail: 'Email (optional)',
+        privacy: 'I accept the privacy policy',
+        submit: 'Send suggestion',
+        success: 'Suggestion sent. Thank you for helping the Film Club.',
+        footer: '&copy; 2026 University Film Club',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode'
+      },
+      es: {
+        pageTitle: 'Sugerir una pelicula',
+        formTitle: 'Formulario de sugerencia de pelicula',
+        back: 'Volver al inicio',
+        labelMovieTitle: 'Titulo de la pelicula',
+        labelYear: 'Año',
+        labelGenre: 'Genero',
+        labelReason: 'Por que deberiamos añadirla?',
+        labelTrailer: 'URL del trailer (opcional)',
+        labelEmail: 'Email (opcional)',
+        privacy: 'Acepto la politica de privacidad',
+        submit: 'Enviar sugerencia',
+        success: 'Sugerencia enviada. Gracias por ayudar al CineClub.',
+        footer: '&copy; 2026 CineClub Universitario',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function setThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      pageTitle.textContent = t.pageTitle;
+      formTitle.textContent = t.formTitle;
+      backLink.textContent = t.back;
+      document.getElementById('label-movie-title').textContent = t.labelMovieTitle;
+      document.getElementById('label-year').textContent = t.labelYear;
+      document.getElementById('label-genre').textContent = t.labelGenre;
+      document.getElementById('label-reason').textContent = t.labelReason;
+      document.getElementById('label-trailer').textContent = t.labelTrailer;
+      document.getElementById('label-email').textContent = t.labelEmail;
+      document.getElementById('privacy-text').textContent = t.privacy;
+      submitButton.textContent = t.submit;
+      footerText.innerHTML = t.footer;
+      setThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      localStorage.setItem('nightMode', nightMode);
+      setThemeButtonLabel();
+    });
+
+    document.getElementById('movie-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const formData = {
+        movieTitle: document.getElementById('movie-title').value.trim(),
+        year: document.getElementById('year').value,
+        genre: document.getElementById('genre').value.trim(),
+        reason: document.getElementById('reason').value.trim(),
+        trailerUrl: document.getElementById('trailer-url').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const suggestions = JSON.parse(localStorage.getItem('movieSuggestions') || '[]');
+      suggestions.push(formData);
+      localStorage.setItem('movieSuggestions', JSON.stringify(suggestions));
+
+      const t = texts[currentLanguage] || texts.en;
+      feedback.textContent = t.success;
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>

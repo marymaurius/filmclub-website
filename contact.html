@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Film Club</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="page-title">Join the University Film Club</h1>
+  </header>
+
+  <nav class="top-controls" aria-label="Page controls">
+    <button id="toggle-theme">Night mode</button>
+  </nav>
+
+  <main id="main-content">
+
+  <section>
+    <h2 id="form-title">Membership form</h2>
+    <p id="intro-text" class="contact-note">Tell us a bit about you and we will contact you for the next welcome session.</p>
+
+    <form id="join-form" class="suggestion-form">
+      <label id="label-name" for="full-name">Full name</label>
+      <input id="full-name" name="fullName" required>
+
+      <label id="label-email" for="email">University email</label>
+      <input id="email" name="email" type="email" required>
+
+      <label id="label-degree" for="degree">Degree program</label>
+      <input id="degree" name="degree" required>
+
+      <label id="label-year" for="study-year">Year of study</label>
+      <select id="study-year" name="studyYear" required>
+        <option value="">--</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="master">Master</option>
+      </select>
+
+      <label id="label-interest" for="interest">Favorite film genre</label>
+      <input id="interest" name="interest" required>
+
+      <label id="label-message" for="message">Why do you want to join?</label>
+      <textarea id="message" name="message" minlength="20" required></textarea>
+
+      <label>
+        <input id="consent" name="consent" type="checkbox" required>
+        <span id="consent-text">I agree to be contacted by the Film Club organizers.</span>
+      </label>
+
+      <button id="submit-button" type="submit">Send application</button>
+    </form>
+
+    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="home-link" href="index.html">&#171; Back to home</a> | <a id="about-link" href="about.html">About the club</a></p>
+    <p id="footer-text">&copy; 2026 University Film Club</p>
+  </footer>
+
+  <script>
+    const pageTitle = document.getElementById('page-title');
+    const formTitle = document.getElementById('form-title');
+    const introText = document.getElementById('intro-text');
+    const homeLink = document.getElementById('home-link');
+    const aboutLink = document.getElementById('about-link');
+    const submitButton = document.getElementById('submit-button');
+    const feedback = document.getElementById('form-feedback');
+    const footerText = document.getElementById('footer-text');
+    const themeButton = document.getElementById('toggle-theme');
+    const joinForm = document.getElementById('join-form');
+
+    const texts = {
+      en: {
+        pageTitle: 'Join the University Film Club',
+        formTitle: 'Membership form',
+        introText: 'Tell us a bit about you and we will contact you for the next welcome session.',
+        labelName: 'Full name',
+        labelEmail: 'University email',
+        labelDegree: 'Degree program',
+        labelYear: 'Year of study',
+        labelInterest: 'Favorite film genre',
+        labelMessage: 'Why do you want to join?',
+        consent: 'I agree to be contacted by the Film Club organizers.',
+        submit: 'Send application',
+        success: 'Application sent. Welcome to the community!',
+        home: '« Back to home',
+        about: 'About the club',
+        footer: '&copy; 2026 University Film Club',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode',
+        optionPlaceholder: '--'
+      },
+      es: {
+        pageTitle: 'Unirme al CineClub Universitario',
+        formTitle: 'Formulario de alta',
+        introText: 'Cuentanos un poco sobre ti y te contactaremos para la proxima sesion de bienvenida.',
+        labelName: 'Nombre completo',
+        labelEmail: 'Correo universitario',
+        labelDegree: 'Titulacion',
+        labelYear: 'Curso',
+        labelInterest: 'Genero de cine favorito',
+        labelMessage: 'Por que quieres unirte?',
+        consent: 'Acepto ser contactado por el equipo organizador del CineClub.',
+        submit: 'Enviar solicitud',
+        success: 'Solicitud enviada. Bienvenido a la comunidad!',
+        home: '« Volver al inicio',
+        about: 'Sobre el club',
+        footer: '&copy; 2026 CineClub Universitario',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia',
+        optionPlaceholder: '--'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function setThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      pageTitle.textContent = t.pageTitle;
+      formTitle.textContent = t.formTitle;
+      introText.textContent = t.introText;
+      document.getElementById('label-name').textContent = t.labelName;
+      document.getElementById('label-email').textContent = t.labelEmail;
+      document.getElementById('label-degree').textContent = t.labelDegree;
+      document.getElementById('label-year').textContent = t.labelYear;
+      document.getElementById('label-interest').textContent = t.labelInterest;
+      document.getElementById('label-message').textContent = t.labelMessage;
+      document.getElementById('consent-text').textContent = t.consent;
+      submitButton.textContent = t.submit;
+      homeLink.textContent = t.home;
+      aboutLink.textContent = t.about;
+      footerText.innerHTML = t.footer;
+      document.querySelector('#study-year option[value=""]').textContent = t.optionPlaceholder;
+      setThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      localStorage.setItem('nightMode', nightMode);
+      setThemeButtonLabel();
+    });
+
+    joinForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const application = {
+        fullName: document.getElementById('full-name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        degree: document.getElementById('degree').value.trim(),
+        studyYear: document.getElementById('study-year').value,
+        interest: document.getElementById('interest').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const applications = JSON.parse(localStorage.getItem('clubApplications') || '[]');
+      applications.push(application);
+      localStorage.setItem('clubApplications', JSON.stringify(applications));
+
+      const t = texts[currentLanguage] || texts.en;
+      feedback.textContent = t.success;
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>

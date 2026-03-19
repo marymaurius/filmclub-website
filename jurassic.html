@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurassic World</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="movie-title">Jurassic World</h1>
+  </header>
+  <main id="main-content">
+  <button id="toggle-theme" style="margin: 1em;">Night mode</button>
+
+  <section id="movie-trailer-section">
+    <div class="video-container">
+      <iframe id="movie-trailer" width="560" height="315"
+        src="https://www.youtube.com/embed/RFinNxS5KN4"
+        title="Jurassic World Trailer" frameborder="0" allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section id="description-section">
+    <h2>Description</h2>
+    <p>At a fully operational dinosaur theme park, a genetic experiment puts visitors' lives at risk.</p>
+    <ul>
+      <li><strong>Genre:</strong> Sci-Fi, Adventure</li>
+      <li><strong>Runtime:</strong> 124 minutes</li>
+      <li><strong>Release date:</strong> June 12, 2015</li>
+      <li><strong>Director:</strong> Colin Trevorrow</li>
+      <li><strong>Awards:</strong> Nominations for Best Visual Effects at the BAFTA and Saturn Awards.</li>
+    </ul>
+  </section>
+
+  <section id="cast-section">
+    <h2>Main cast</h2>
+    <ul>
+      <li>Chris Pratt as Owen Grady</li>
+      <li>Bryce Dallas Howard as Claire Dearing</li>
+      <li>Vincent D'Onofrio as Vic Hoskins</li>
+      <li>BD Wong as Dr. Henry Wu</li>
+    </ul>
+  </section>
+
+  <section id="reviews-section">
+    <h2>Reviews</h2>
+    <blockquote>
+      <p>"An exciting return to the world of dinosaurs." - <em>IGN</em></p>
+    </blockquote>
+    <blockquote>
+      <p>"Jurassic World brilliantly combines nostalgia and modern action." - <em>Hollywood Reporter</em></p>
+    </blockquote>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="back-link" href="index.html">&#171; Back to now showing</a></p>
+  </footer>
+  <script>
+    const themeButton = document.getElementById('toggle-theme');
+    const movieTitle = document.getElementById('movie-title');
+    const trailer = document.getElementById('movie-trailer');
+    const descriptionSection = document.getElementById('description-section');
+    const castSection = document.getElementById('cast-section');
+    const reviewsSection = document.getElementById('reviews-section');
+    const backLink = document.getElementById('back-link');
+
+    const texts = {
+      en: {
+        pageTitle: 'Jurassic World',
+        trailerTitle: 'Jurassic World Trailer',
+        descriptionHtml: `
+          <h2>Description</h2>
+          <p>At a fully operational dinosaur theme park, a genetic experiment puts visitors' lives at risk.</p>
+          <ul>
+            <li><strong>Genre:</strong> Sci-Fi, Adventure</li>
+            <li><strong>Runtime:</strong> 124 minutes</li>
+            <li><strong>Release date:</strong> June 12, 2015</li>
+            <li><strong>Director:</strong> Colin Trevorrow</li>
+            <li><strong>Awards:</strong> Nominations for Best Visual Effects at the BAFTA and Saturn Awards.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Main cast</h2>
+          <ul>
+            <li>Chris Pratt as Owen Grady</li>
+            <li>Bryce Dallas Howard as Claire Dearing</li>
+            <li>Vincent D'Onofrio as Vic Hoskins</li>
+            <li>BD Wong as Dr. Henry Wu</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Reviews</h2>
+          <blockquote>
+            <p>"An exciting return to the world of dinosaurs." - <em>IGN</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"Jurassic World brilliantly combines nostalgia and modern action." - <em>Hollywood Reporter</em></p>
+          </blockquote>`,
+        back: '&#171; Back to now showing',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode'
+      },
+      es: {
+        pageTitle: 'Jurassic World',
+        trailerTitle: 'Trailer de Jurassic World',
+        descriptionHtml: `
+          <h2>Descripción</h2>
+          <p>En un parque tematico de dinosaurios totalmente operativo, un experimento genetico pone en riesgo la vida de los visitantes.</p>
+          <ul>
+            <li><strong>Genero:</strong> Ciencia ficcion, Aventura</li>
+            <li><strong>Duracion:</strong> 124 minutos</li>
+            <li><strong>Estreno:</strong> 12 de junio de 2015</li>
+            <li><strong>Director:</strong> Colin Trevorrow</li>
+            <li><strong>Premios:</strong> Nominaciones a mejores efectos visuales en los premios BAFTA y Saturn.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Reparto principal</h2>
+          <ul>
+            <li>Chris Pratt como Owen Grady</li>
+            <li>Bryce Dallas Howard como Claire Dearing</li>
+            <li>Vincent D'Onofrio como Vic Hoskins</li>
+            <li>BD Wong como Dr. Henry Wu</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Criticas</h2>
+          <blockquote>
+            <p>"Un regreso emocionante al mundo de los dinosaurios." - <em>IGN</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"Jurassic World combina brillantemente nostalgia y accion moderna." - <em>Hollywood Reporter</em></p>
+          </blockquote>`,
+        back: '&#171; Volver a cartelera',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function updateThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      movieTitle.textContent = t.pageTitle;
+      trailer.title = t.trailerTitle;
+      descriptionSection.innerHTML = t.descriptionHtml;
+      castSection.innerHTML = t.castHtml;
+      reviewsSection.innerHTML = t.reviewsHtml;
+      backLink.innerHTML = t.back;
+      updateThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      updateThemeButtonLabel();
+      localStorage.setItem('nightMode', nightMode);
+    });
+  </script>
+</body>
+</html>

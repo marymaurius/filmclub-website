@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Film Club</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="site-title">University Film Club</h1>
+  </header>
+  <nav class="top-controls" aria-label="Primary site controls">
+    <button id="toggle-theme">Night mode</button>
+    <label for="language-select">Language:</label>
+    <select id="language-select">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+    <a id="about-link" class="secondary-link" href="about.html">About</a>
+    <a id="contact-link" class="secondary-link" href="contact.html">Join the club</a>
+    <a id="suggest-link" class="suggest-cta" href="suggest.html">Suggest a movie</a>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- Movie lineup section -->
+  <section id="now-showing-section">
+    <h2 id="now-showing-title">Now Showing</h2>
+    <div class="grid-peliculas">
+      <!-- Interstellar -->
+      <div class="pelicula-card">
+        <a href="interstellar.html" target="_blank">
+          <img src="img/interstellar.jpg" alt="Interstellar">
+          <h3>Interstellar</h3>
+          <p id="genre-interstellar">Sci-Fi | 2014</p>
+        </a>
+      </div>
+      <!-- Avatar -->
+      <div class="pelicula-card">
+        <a href="avatar.html" target="_blank">
+          <img src="img/avatar.jpg" alt="Avatar">
+          <h3>Avatar</h3>
+          <p id="genre-avatar">Sci-Fi/Action | 2009</p>
+        </a>
+      </div>
+      <!-- Avengers -->
+      <div class="pelicula-card">
+        <a href="avengers.html" target="_blank">
+          <img src="img/avengers.jpg" alt="Avengers: Endgame">
+          <h3>Avengers: Endgame</h3>
+          <p id="genre-avengers">Sci-Fi/Action | 2019</p>
+        </a>
+      </div>
+      <!-- Jurassic World -->
+      <div class="pelicula-card">
+        <a href="jurassic.html" target="_blank">
+          <img src="img/jurassic.jpg" alt="Jurassic World">
+          <h3>Jurassic World</h3>
+          <p id="genre-jurassic">Sci-Fi/Action | 2015</p>
+        </a>
+      </div>
+      <!-- The Lion King -->
+      <div class="pelicula-card">
+        <a href="lionking.html" target="_blank">
+          <img id="lionking-img" src="img/lionking.jpg" alt="The Lion King">
+          <h3 id="lionking-title">The Lion King</h3>
+          <p id="genre-lionking">Family/Adventure | 2019</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured trailer section -->
+  <section id="featured-trailer-section">
+    <h2 id="trailer-title">Featured Trailer</h2>
+    <div class="video-container">
+      <!-- Dynamic container for content -->
+      <div id="video-content">
+        <iframe id="trailer-iframe" width="560" height="315"
+          title="Featured Trailer" frameborder="0" allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+    <button id="toggle-button">See upcoming movies</button>
+  </section>
+  </main>
+
+  <footer>
+    <p id="footer-text">&copy; 2026 University Film Club</p>
+  </footer>
+
+  <script>
+    // List of featured trailer URLs
+    const trailers = [
+      "https://www.youtube.com/embed/zSWdZVtXT7E", // Interstellar
+      "https://www.youtube.com/embed/5PSNL1qE6VY", // Avatar
+      "https://www.youtube.com/embed/TcMBFSGVi1c", // Avengers: Endgame
+      "https://www.youtube.com/embed/RFinNxS5KN4", // Jurassic World
+      "https://www.youtube.com/embed/7TavVZMewpY"  // The Lion King
+    ];
+
+    // Randomly select a featured trailer
+    const randomTrailer = trailers[Math.floor(Math.random() * trailers.length)];
+    document.getElementById("trailer-iframe").src = randomTrailer;
+
+    // Toggle between "Featured Trailer" and "Upcoming Movies"
+    const toggleButton = document.getElementById("toggle-button");
+    const videoContent = document.getElementById("video-content");
+    const trailerTitle = document.getElementById("trailer-title");
+    const themeButton = document.getElementById('toggle-theme');
+    const languageSelect = document.getElementById("language-select");
+    const siteTitle = document.getElementById("site-title");
+    const nowShowingTitle = document.getElementById("now-showing-title");
+    const footerText = document.getElementById("footer-text");
+    const lionkingTitle = document.getElementById("lionking-title");
+    const lionkingImg = document.getElementById("lionking-img");
+    const aboutLink = document.getElementById("about-link");
+    const contactLink = document.getElementById("contact-link");
+    const suggestLink = document.getElementById("suggest-link");
+
+    const texts = {
+      en: {
+        pageTitle: "University Film Club",
+        languageLabel: "Language:",
+        nowShowing: "Now Showing",
+        genreInterstellar: "Sci-Fi | 2014",
+        genreAvatar: "Sci-Fi/Action | 2009",
+        genreAvengers: "Sci-Fi/Action | 2019",
+        genreJurassic: "Sci-Fi/Action | 2015",
+        lionKingTitle: "The Lion King",
+        lionKingAlt: "The Lion King",
+        genreLionKing: "Family/Adventure | 2019",
+        featuredTrailer: "Featured Trailer",
+        upcomingMovies: "Upcoming Movies",
+        seeUpcoming: "See upcoming movies",
+        seeFeatured: "See featured trailer",
+        browserNotSupported: "Your browser does not support the video element.",
+        spanishLabel: "Spanish",
+        footer: "&copy; 2026 University Film Club",
+        aboutLink: "About",
+        contactLink: "Join the club",
+        suggestMovie: "Suggest a movie",
+        modeNight: "Night mode",
+        modeDay: "Day mode"
+      },
+      es: {
+        pageTitle: "CineClub Universitario",
+        languageLabel: "Idioma:",
+        nowShowing: "Cartelera",
+        genreInterstellar: "Ciencia ficcion | 2014",
+        genreAvatar: "Ciencia ficcion/Accion | 2009",
+        genreAvengers: "Ciencia ficcion/Accion | 2019",
+        genreJurassic: "Ciencia ficcion/Accion | 2015",
+        lionKingTitle: "El Rey Leon",
+        lionKingAlt: "El Rey Leon",
+        genreLionKing: "Infantil/Aventura | 2019",
+        featuredTrailer: "Trailer destacado",
+        upcomingMovies: "Futuras peliculas",
+        seeUpcoming: "Ver futuras peliculas",
+        seeFeatured: "Ver trailer destacado",
+        browserNotSupported: "Tu navegador no soporta el elemento de video.",
+        spanishLabel: "Español",
+        footer: "&copy; 2026 CineClub Universitario",
+        aboutLink: "Sobre el club",
+        contactLink: "Unirme al club",
+        suggestMovie: "Sugerir una pelicula",
+        modeNight: "Modo noche",
+        modeDay: "Modo dia"
+      }
+    };
+
+    let showingFutureMovies = false;
+    let nightMode = false;
+    let currentLanguage = localStorage.getItem("language") || "en";
+
+    function setThemeButtonLabel() {
+      const modeTexts = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? modeTexts.modeDay : modeTexts.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      siteTitle.textContent = t.pageTitle;
+      nowShowingTitle.textContent = t.nowShowing;
+      document.getElementById("genre-interstellar").textContent = t.genreInterstellar;
+      document.getElementById("genre-avatar").textContent = t.genreAvatar;
+      document.getElementById("genre-avengers").textContent = t.genreAvengers;
+      document.getElementById("genre-jurassic").textContent = t.genreJurassic;
+      lionkingTitle.textContent = t.lionKingTitle;
+      lionkingImg.alt = t.lionKingAlt;
+      document.getElementById("genre-lionking").textContent = t.genreLionKing;
+      trailerTitle.textContent = showingFutureMovies ? t.upcomingMovies : t.featuredTrailer;
+      toggleButton.textContent = showingFutureMovies ? t.seeFeatured : t.seeUpcoming;
+      footerText.innerHTML = t.footer;
+      aboutLink.textContent = t.aboutLink;
+      contactLink.textContent = t.contactLink;
+      suggestLink.textContent = t.suggestMovie;
+      document.querySelector('label[for="language-select"]').textContent = t.languageLabel;
+
+      const spanishTrack = document.querySelector('track[srclang="es"]');
+      if (spanishTrack) {
+        spanishTrack.label = t.spanishLabel;
+      }
+
+      setThemeButtonLabel();
+    }
+
+    languageSelect.value = currentLanguage;
+    updateLanguage();
+
+    languageSelect.addEventListener("change", (event) => {
+      currentLanguage = event.target.value;
+      localStorage.setItem("language", currentLanguage);
+      updateLanguage();
+    });
+
+    toggleButton.addEventListener("click", () => {
+      const t = texts[currentLanguage] || texts.en;
+      if (showingFutureMovies) {
+        // Show featured trailer
+        trailerTitle.textContent = t.featuredTrailer;
+        videoContent.innerHTML = `
+          <iframe id="trailer-iframe" width="560" height="315"
+            src="${randomTrailer}" title="Featured Trailer" frameborder="0" allowfullscreen>
+          </iframe>`;
+        toggleButton.textContent = t.seeUpcoming;
+      } else {
+        // Show upcoming movies (local video with subtitles)
+        trailerTitle.textContent = t.upcomingMovies;
+        videoContent.innerHTML = `
+          <video id="future-video" width="560" height="315" controls>
+            <source src="videos/future_movie.mp4" type="video/mp4">
+            <track src="videos/future_movie_subtitles.vtt" kind="subtitles" srclang="en" label="English" default>
+            <track src="videos/future_movie_subtitles_es.vtt" kind="subtitles" srclang="es" label="${t.spanishLabel}">
+            ${t.browserNotSupported}
+          </video>`;
+        toggleButton.textContent = t.seeFeatured;
+        // Enable subtitles by default
+        setTimeout(() => {
+          const video = document.getElementById('future-video');
+          if (video && video.textTracks && video.textTracks[0]) {
+            video.textTracks[0].mode = 'showing';
+          }
+        }, 100);
+      }
+      showingFutureMovies = !showingFutureMovies;
+    });
+
+    // Day/night mode
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      setThemeButtonLabel();
+    });
+  </script>
+</body>
+</html>

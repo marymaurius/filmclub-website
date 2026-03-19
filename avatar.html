@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="movie-title">Avatar</h1>
+  </header>
+  <main id="main-content">
+  <button id="toggle-theme" style="margin: 1em;">Night mode</button>
+
+  <section id="movie-trailer-section">
+    <div class="video-container">
+      <iframe id="movie-trailer" width="560" height="315"
+        src="https://www.youtube.com/embed/5PSNL1qE6VY"
+        title="Avatar Trailer" frameborder="0" allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section id="description-section">
+    <h2>Description</h2>
+    <p>A paraplegic former Marine is sent to Pandora, where he inhabits an avatar body to connect with the native Na'vi people.</p>
+    <ul>
+      <li><strong>Genre:</strong> Sci-Fi, Action</li>
+      <li><strong>Runtime:</strong> 162 minutes</li>
+      <li><strong>Release date:</strong> December 18, 2009</li>
+      <li><strong>Director:</strong> James Cameron</li>
+      <li><strong>Awards:</strong> 3 Academy Awards: Best Cinematography, Best Art Direction, Best Visual Effects.</li>
+    </ul>
+  </section>
+
+  <section id="cast-section">
+    <h2>Main cast</h2>
+    <ul>
+      <li>Sam Worthington as Jake Sully</li>
+      <li>Zoe Saldana as Neytiri</li>
+      <li>Sigourney Weaver as Dr. Grace Augustine</li>
+      <li>Stephen Lang as Colonel Miles Quaritch</li>
+    </ul>
+  </section>
+
+  <section id="reviews-section">
+    <h2>Reviews</h2>
+    <blockquote>
+      <p>"A breathtaking visual experience that redefines 3D cinema." - <em>Variety</em></p>
+    </blockquote>
+    <blockquote>
+      <p>"James Cameron creates a fascinating world full of life." - <em>The Guardian</em></p>
+    </blockquote>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="back-link" href="index.html">&#171; Back to now showing</a></p>
+  </footer>
+  <script>
+    const themeButton = document.getElementById('toggle-theme');
+    const movieTitle = document.getElementById('movie-title');
+    const trailer = document.getElementById('movie-trailer');
+    const descriptionSection = document.getElementById('description-section');
+    const castSection = document.getElementById('cast-section');
+    const reviewsSection = document.getElementById('reviews-section');
+    const backLink = document.getElementById('back-link');
+
+    const texts = {
+      en: {
+        pageTitle: 'Avatar',
+        trailerTitle: 'Avatar Trailer',
+        descriptionHtml: `
+          <h2>Description</h2>
+          <p>A paraplegic former Marine is sent to Pandora, where he inhabits an avatar body to connect with the native Na'vi people.</p>
+          <ul>
+            <li><strong>Genre:</strong> Sci-Fi, Action</li>
+            <li><strong>Runtime:</strong> 162 minutes</li>
+            <li><strong>Release date:</strong> December 18, 2009</li>
+            <li><strong>Director:</strong> James Cameron</li>
+            <li><strong>Awards:</strong> 3 Academy Awards: Best Cinematography, Best Art Direction, Best Visual Effects.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Main cast</h2>
+          <ul>
+            <li>Sam Worthington as Jake Sully</li>
+            <li>Zoe Saldana as Neytiri</li>
+            <li>Sigourney Weaver as Dr. Grace Augustine</li>
+            <li>Stephen Lang as Colonel Miles Quaritch</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Reviews</h2>
+          <blockquote>
+            <p>"A breathtaking visual experience that redefines 3D cinema." - <em>Variety</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"James Cameron creates a fascinating world full of life." - <em>The Guardian</em></p>
+          </blockquote>`,
+        back: '&#171; Back to now showing',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode'
+      },
+      es: {
+        pageTitle: 'Avatar',
+        trailerTitle: 'Trailer de Avatar',
+        descriptionHtml: `
+          <h2>Descripción</h2>
+          <p>Un exmarine paraplejico es enviado a Pandora, donde habita un cuerpo avatar para conectar con el pueblo nativo Na'vi.</p>
+          <ul>
+            <li><strong>Genero:</strong> Ciencia ficcion, Accion</li>
+            <li><strong>Duracion:</strong> 162 minutos</li>
+            <li><strong>Estreno:</strong> 18 de diciembre de 2009</li>
+            <li><strong>Director:</strong> James Cameron</li>
+            <li><strong>Premios:</strong> 3 premios Oscar: mejor fotografia, mejor direccion artistica y mejores efectos visuales.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Reparto principal</h2>
+          <ul>
+            <li>Sam Worthington como Jake Sully</li>
+            <li>Zoe Saldana como Neytiri</li>
+            <li>Sigourney Weaver como Dra. Grace Augustine</li>
+            <li>Stephen Lang como Coronel Miles Quaritch</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Criticas</h2>
+          <blockquote>
+            <p>"Una experiencia visual impresionante que redefine el cine 3D." - <em>Variety</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"James Cameron crea un mundo fascinante lleno de vida." - <em>The Guardian</em></p>
+          </blockquote>`,
+        back: '&#171; Volver a cartelera',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function updateThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      movieTitle.textContent = t.pageTitle;
+      trailer.title = t.trailerTitle;
+      descriptionSection.innerHTML = t.descriptionHtml;
+      castSection.innerHTML = t.castHtml;
+      reviewsSection.innerHTML = t.reviewsHtml;
+      backLink.innerHTML = t.back;
+      updateThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      updateThemeButtonLabel();
+      localStorage.setItem('nightMode', nightMode);
+    });
+  </script>
+</body>
+</html>

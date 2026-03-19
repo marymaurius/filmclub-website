@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About the Film Club</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="page-title">About the University Film Club</h1>
+  </header>
+
+  <nav class="top-controls" aria-label="Page controls">
+    <button id="toggle-theme">Night mode</button>
+  </nav>
+
+  <main id="main-content">
+
+  <section>
+    <h2 id="mission-title">Our mission</h2>
+    <p id="mission-text">We bring students together through cinema, discussion, and creative events that celebrate films from around the world.</p>
+  </section>
+
+  <section>
+    <h2 id="history-title">Our story</h2>
+    <p id="history-text">Founded in 2018 by a small group of audiovisual students, the club started with classroom screenings and now hosts monthly campus-wide film nights.</p>
+  </section>
+
+  <section>
+    <h2 id="facts-title">Club highlights</h2>
+    <div class="about-grid">
+      <article class="about-card">
+        <h3 id="fact1-title">120+ members</h3>
+        <p id="fact1-text">Students from 14 different degree programs participate every semester.</p>
+      </article>
+      <article class="about-card">
+        <h3 id="fact2-title">24 screenings per year</h3>
+        <p id="fact2-text">Weekly and special screenings include classics, animation, indie, and sci-fi marathons.</p>
+      </article>
+      <article class="about-card">
+        <h3 id="fact3-title">Guest talks</h3>
+        <p id="fact3-text">We invite alumni filmmakers and local critics for post-film Q&A sessions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="values-title">Values</h2>
+    <ul id="values-list">
+      <li>Inclusion and respectful debate</li>
+      <li>Support for student creativity</li>
+      <li>Curiosity for global cinema</li>
+      <li>Learning through shared experiences</li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="home-link" href="index.html">&#171; Back to home</a> | <a id="join-link" href="contact.html">Join the club</a></p>
+    <p id="footer-text">&copy; 2026 University Film Club</p>
+  </footer>
+
+  <script>
+    const pageTitle = document.getElementById('page-title');
+    const missionTitle = document.getElementById('mission-title');
+    const missionText = document.getElementById('mission-text');
+    const historyTitle = document.getElementById('history-title');
+    const historyText = document.getElementById('history-text');
+    const factsTitle = document.getElementById('facts-title');
+    const fact1Title = document.getElementById('fact1-title');
+    const fact1Text = document.getElementById('fact1-text');
+    const fact2Title = document.getElementById('fact2-title');
+    const fact2Text = document.getElementById('fact2-text');
+    const fact3Title = document.getElementById('fact3-title');
+    const fact3Text = document.getElementById('fact3-text');
+    const valuesTitle = document.getElementById('values-title');
+    const valuesList = document.getElementById('values-list');
+    const homeLink = document.getElementById('home-link');
+    const joinLink = document.getElementById('join-link');
+    const footerText = document.getElementById('footer-text');
+    const themeButton = document.getElementById('toggle-theme');
+
+    const texts = {
+      en: {
+        pageTitle: 'About the University Film Club',
+        missionTitle: 'Our mission',
+        missionText: 'We bring students together through cinema, discussion, and creative events that celebrate films from around the world.',
+        historyTitle: 'Our story',
+        historyText: 'Founded in 2018 by a small group of audiovisual students, the club started with classroom screenings and now hosts monthly campus-wide film nights.',
+        factsTitle: 'Club highlights',
+        fact1Title: '120+ members',
+        fact1Text: 'Students from 14 different degree programs participate every semester.',
+        fact2Title: '24 screenings per year',
+        fact2Text: 'Weekly and special screenings include classics, animation, indie, and sci-fi marathons.',
+        fact3Title: 'Guest talks',
+        fact3Text: 'We invite alumni filmmakers and local critics for post-film Q&A sessions.',
+        valuesTitle: 'Values',
+        valuesList: [
+          'Inclusion and respectful debate',
+          'Support for student creativity',
+          'Curiosity for global cinema',
+          'Learning through shared experiences'
+        ],
+        home: '« Back to home',
+        join: 'Join the club',
+        footer: '&copy; 2026 University Film Club',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode'
+      },
+      es: {
+        pageTitle: 'Sobre el CineClub Universitario',
+        missionTitle: 'Nuestra mision',
+        missionText: 'Unimos a estudiantes a traves del cine, el debate y eventos creativos que celebran peliculas de todo el mundo.',
+        historyTitle: 'Nuestra historia',
+        historyText: 'Fundado en 2018 por un pequeno grupo de estudiantes de audiovisual, el club empezo con proyecciones en aula y ahora organiza noches de cine mensuales en el campus.',
+        factsTitle: 'Datos del club',
+        fact1Title: '120+ miembros',
+        fact1Text: 'Participan estudiantes de 14 titulaciones distintas cada semestre.',
+        fact2Title: '24 proyecciones al ano',
+        fact2Text: 'Las sesiones semanales y especiales incluyen clasicos, animacion, cine indie y maratones de ciencia ficcion.',
+        fact3Title: 'Charlas invitadas',
+        fact3Text: 'Invitamos a cineastas egresados y criticos locales para coloquios despues de las peliculas.',
+        valuesTitle: 'Valores',
+        valuesList: [
+          'Inclusion y debate respetuoso',
+          'Apoyo a la creatividad estudiantil',
+          'Curiosidad por el cine global',
+          'Aprendizaje mediante experiencias compartidas'
+        ],
+        home: '« Volver al inicio',
+        join: 'Unirme al club',
+        footer: '&copy; 2026 CineClub Universitario',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function setThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      pageTitle.textContent = t.pageTitle;
+      missionTitle.textContent = t.missionTitle;
+      missionText.textContent = t.missionText;
+      historyTitle.textContent = t.historyTitle;
+      historyText.textContent = t.historyText;
+      factsTitle.textContent = t.factsTitle;
+      fact1Title.textContent = t.fact1Title;
+      fact1Text.textContent = t.fact1Text;
+      fact2Title.textContent = t.fact2Title;
+      fact2Text.textContent = t.fact2Text;
+      fact3Title.textContent = t.fact3Title;
+      fact3Text.textContent = t.fact3Text;
+      valuesTitle.textContent = t.valuesTitle;
+      valuesList.innerHTML = t.valuesList.map((item) => `<li>${item}</li>`).join('');
+      homeLink.textContent = t.home;
+      joinLink.textContent = t.join;
+      footerText.innerHTML = t.footer;
+      setThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      localStorage.setItem('nightMode', nightMode);
+      setThemeButtonLabel();
+    });
+  </script>
+</body>
+</html>

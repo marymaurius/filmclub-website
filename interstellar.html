@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interstellar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="movie-title">Interstellar</h1>
+  </header>
+  <main id="main-content">
+  <button id="toggle-theme" style="margin: 1em;">Night mode</button>
+
+  <section id="movie-trailer-section">
+    <div class="video-container">
+      <iframe id="movie-trailer" width="560" height="315"
+        src="https://www.youtube.com/embed/zSWdZVtXT7E"
+        title="Interstellar Trailer" frameborder="0" allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section id="description-section">
+    <h2>Description</h2>
+    <p>A team of explorers travels through a wormhole on an interstellar journey in search of a new home for humanity.</p>
+    <ul>
+      <li><strong>Genre:</strong> Sci-Fi, Drama</li>
+      <li><strong>Runtime:</strong> 169 minutes</li>
+      <li><strong>Release date:</strong> November 7, 2014</li>
+      <li><strong>Director:</strong> Christopher Nolan</li>
+      <li><strong>Awards:</strong> Academy Award for Best Visual Effects, with nominations for Best Original Score, Best Production Design, and Best Sound Mixing.</li>
+    </ul>
+  </section>
+
+  <section id="cast-section">
+    <h2>Main cast</h2>
+    <ul>
+      <li>Matthew McConaughey as Cooper</li>
+      <li>Anne Hathaway as Amelia Brand</li>
+      <li>Jessica Chastain as Murph</li>
+      <li>Michael Caine as Professor Brand</li>
+    </ul>
+  </section>
+
+  <section id="reviews-section">
+    <h2>Reviews</h2>
+    <blockquote>
+      <p>"A visual and emotional masterpiece that redefines the sci-fi genre." - <em>Empire</em></p>
+    </blockquote>
+    <blockquote>
+      <p>"Christopher Nolan takes us on an epic journey through space and time." - <em>Rotten Tomatoes</em></p>
+    </blockquote>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="back-link" href="index.html">&#171; Back to now showing</a></p>
+  </footer>
+  <script>
+    const themeButton = document.getElementById('toggle-theme');
+    const movieTitle = document.getElementById('movie-title');
+    const trailer = document.getElementById('movie-trailer');
+    const descriptionSection = document.getElementById('description-section');
+    const castSection = document.getElementById('cast-section');
+    const reviewsSection = document.getElementById('reviews-section');
+    const backLink = document.getElementById('back-link');
+
+    const texts = {
+      en: {
+        pageTitle: 'Interstellar',
+        trailerTitle: 'Interstellar Trailer',
+        descriptionHtml: `
+          <h2>Description</h2>
+          <p>A team of explorers travels through a wormhole on an interstellar journey in search of a new home for humanity.</p>
+          <ul>
+            <li><strong>Genre:</strong> Sci-Fi, Drama</li>
+            <li><strong>Runtime:</strong> 169 minutes</li>
+            <li><strong>Release date:</strong> November 7, 2014</li>
+            <li><strong>Director:</strong> Christopher Nolan</li>
+            <li><strong>Awards:</strong> Academy Award for Best Visual Effects, with nominations for Best Original Score, Best Production Design, and Best Sound Mixing.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Main cast</h2>
+          <ul>
+            <li>Matthew McConaughey as Cooper</li>
+            <li>Anne Hathaway as Amelia Brand</li>
+            <li>Jessica Chastain as Murph</li>
+            <li>Michael Caine as Professor Brand</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Reviews</h2>
+          <blockquote>
+            <p>"A visual and emotional masterpiece that redefines the sci-fi genre." - <em>Empire</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"Christopher Nolan takes us on an epic journey through space and time." - <em>Rotten Tomatoes</em></p>
+          </blockquote>`,
+        back: '&#171; Back to now showing',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode'
+      },
+      es: {
+        pageTitle: 'Interstellar',
+        trailerTitle: 'Trailer de Interstellar',
+        descriptionHtml: `
+          <h2>Descripción</h2>
+          <p>Un equipo de exploradores viaja a traves de un agujero de gusano en una travesia interestelar en busca de un nuevo hogar para la humanidad.</p>
+          <ul>
+            <li><strong>Genero:</strong> Ciencia ficcion, Drama</li>
+            <li><strong>Duracion:</strong> 169 minutos</li>
+            <li><strong>Estreno:</strong> 7 de noviembre de 2014</li>
+            <li><strong>Director:</strong> Christopher Nolan</li>
+            <li><strong>Premios:</strong> Oscar a mejores efectos visuales, con nominaciones a mejor banda sonora original, mejor diseno de produccion y mejor mezcla de sonido.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Reparto principal</h2>
+          <ul>
+            <li>Matthew McConaughey como Cooper</li>
+            <li>Anne Hathaway como Amelia Brand</li>
+            <li>Jessica Chastain como Murph</li>
+            <li>Michael Caine como Profesor Brand</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Criticas</h2>
+          <blockquote>
+            <p>"Una obra maestra visual y emocional que redefine el genero de ciencia ficcion." - <em>Empire</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"Christopher Nolan nos lleva en un viaje epico por el espacio y el tiempo." - <em>Rotten Tomatoes</em></p>
+          </blockquote>`,
+        back: '&#171; Volver a cartelera',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function updateThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      movieTitle.textContent = t.pageTitle;
+      trailer.title = t.trailerTitle;
+      descriptionSection.innerHTML = t.descriptionHtml;
+      castSection.innerHTML = t.castHtml;
+      reviewsSection.innerHTML = t.reviewsHtml;
+      backLink.innerHTML = t.back;
+      updateThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      updateThemeButtonLabel();
+      localStorage.setItem('nightMode', nightMode);
+    });
+  </script>
+</body>
+</html>

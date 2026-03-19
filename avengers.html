@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avengers: Endgame</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="movie-title">Avengers: Endgame</h1>
+  </header>
+  <main id="main-content">
+  <button id="toggle-theme" style="margin: 1em;">Night mode</button>
+
+  <section id="movie-trailer-section">
+    <div class="video-container">
+      <iframe id="movie-trailer" width="560" height="315"
+        src="https://www.youtube.com/embed/TcMBFSGVi1c"
+        title="Avengers: Endgame Trailer" frameborder="0" allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section id="description-section">
+    <h2>Description</h2>
+    <p>After the devastating events of Avengers: Infinity War, the remaining Avengers must unite to undo Thanos's actions and restore balance to the universe.</p>
+    <ul>
+      <li><strong>Genre:</strong> Sci-Fi, Action</li>
+      <li><strong>Runtime:</strong> 181 minutes</li>
+      <li><strong>Release date:</strong> April 26, 2019</li>
+      <li><strong>Director:</strong> Anthony and Joe Russo</li>
+      <li><strong>Awards:</strong> Oscar nomination for Best Visual Effects, plus multiple People's Choice and Saturn Awards.</li>
+    </ul>
+  </section>
+
+  <section id="cast-section">
+    <h2>Main cast</h2>
+    <ul>
+      <li>Robert Downey Jr. as Tony Stark / Iron Man</li>
+      <li>Chris Evans as Steve Rogers / Captain America</li>
+      <li>Mark Ruffalo as Bruce Banner / Hulk</li>
+      <li>Scarlett Johansson as Natasha Romanoff / Black Widow</li>
+      <li>Chris Hemsworth as Thor</li>
+      <li>Jeremy Renner as Clint Barton / Hawkeye</li>
+    </ul>
+  </section>
+
+  <section id="reviews-section">
+    <h2>Reviews</h2>
+    <blockquote>
+      <p>"An epic finale to an unprecedented cinematic saga." - <em>Rolling Stone</em></p>
+    </blockquote>
+    <blockquote>
+      <p>"Avengers: Endgame is a love letter to Marvel Cinematic Universe fans." - <em>IGN</em></p>
+    </blockquote>
+  </section>
+  </main>
+
+  <footer>
+    <p><a id="back-link" href="index.html">&#171; Back to now showing</a></p>
+  </footer>
+  <script>
+    const themeButton = document.getElementById('toggle-theme');
+    const movieTitle = document.getElementById('movie-title');
+    const trailer = document.getElementById('movie-trailer');
+    const descriptionSection = document.getElementById('description-section');
+    const castSection = document.getElementById('cast-section');
+    const reviewsSection = document.getElementById('reviews-section');
+    const backLink = document.getElementById('back-link');
+
+    const texts = {
+      en: {
+        pageTitle: 'Avengers: Endgame',
+        trailerTitle: 'Avengers: Endgame Trailer',
+        descriptionHtml: `
+          <h2>Description</h2>
+          <p>After the devastating events of Avengers: Infinity War, the remaining Avengers must unite to undo Thanos's actions and restore balance to the universe.</p>
+          <ul>
+            <li><strong>Genre:</strong> Sci-Fi, Action</li>
+            <li><strong>Runtime:</strong> 181 minutes</li>
+            <li><strong>Release date:</strong> April 26, 2019</li>
+            <li><strong>Director:</strong> Anthony and Joe Russo</li>
+            <li><strong>Awards:</strong> Oscar nomination for Best Visual Effects, plus multiple People's Choice and Saturn Awards.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Main cast</h2>
+          <ul>
+            <li>Robert Downey Jr. as Tony Stark / Iron Man</li>
+            <li>Chris Evans as Steve Rogers / Captain America</li>
+            <li>Mark Ruffalo as Bruce Banner / Hulk</li>
+            <li>Scarlett Johansson as Natasha Romanoff / Black Widow</li>
+            <li>Chris Hemsworth as Thor</li>
+            <li>Jeremy Renner as Clint Barton / Hawkeye</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Reviews</h2>
+          <blockquote>
+            <p>"An epic finale to an unprecedented cinematic saga." - <em>Rolling Stone</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"Avengers: Endgame is a love letter to Marvel Cinematic Universe fans." - <em>IGN</em></p>
+          </blockquote>`,
+        back: '&#171; Back to now showing',
+        modeNight: 'Night mode',
+        modeDay: 'Day mode'
+      },
+      es: {
+        pageTitle: 'Vengadores: Endgame',
+        trailerTitle: 'Trailer de Vengadores: Endgame',
+        descriptionHtml: `
+          <h2>Descripción</h2>
+          <p>Despues de los devastadores eventos de Vengadores: Infinity War, los Vengadores restantes deben unirse para deshacer las acciones de Thanos y restaurar el equilibrio del universo.</p>
+          <ul>
+            <li><strong>Genero:</strong> Ciencia ficcion, Accion</li>
+            <li><strong>Duracion:</strong> 181 minutos</li>
+            <li><strong>Estreno:</strong> 26 de abril de 2019</li>
+            <li><strong>Director:</strong> Anthony y Joe Russo</li>
+            <li><strong>Premios:</strong> Nominacion al Oscar a mejores efectos visuales, ademas de multiples premios People's Choice y Saturn.</li>
+          </ul>`,
+        castHtml: `
+          <h2>Reparto principal</h2>
+          <ul>
+            <li>Robert Downey Jr. como Tony Stark / Iron Man</li>
+            <li>Chris Evans como Steve Rogers / Captain America</li>
+            <li>Mark Ruffalo como Bruce Banner / Hulk</li>
+            <li>Scarlett Johansson como Natasha Romanoff / Black Widow</li>
+            <li>Chris Hemsworth como Thor</li>
+            <li>Jeremy Renner como Clint Barton / Hawkeye</li>
+          </ul>`,
+        reviewsHtml: `
+          <h2>Criticas</h2>
+          <blockquote>
+            <p>"Un final epico para una saga cinematografica sin precedentes." - <em>Rolling Stone</em></p>
+          </blockquote>
+          <blockquote>
+            <p>"Vengadores: Endgame es una carta de amor para los fans del Universo Cinematografico de Marvel." - <em>IGN</em></p>
+          </blockquote>`,
+        back: '&#171; Volver a cartelera',
+        modeNight: 'Modo noche',
+        modeDay: 'Modo dia'
+      }
+    };
+
+    let nightMode = localStorage.getItem('nightMode') === 'true';
+    let currentLanguage = localStorage.getItem('language') || 'en';
+
+    function updateThemeButtonLabel() {
+      const t = texts[currentLanguage] || texts.en;
+      themeButton.textContent = nightMode ? t.modeDay : t.modeNight;
+    }
+
+    function updateLanguage() {
+      const t = texts[currentLanguage] || texts.en;
+      document.documentElement.lang = currentLanguage;
+      document.title = t.pageTitle;
+      movieTitle.textContent = t.pageTitle;
+      trailer.title = t.trailerTitle;
+      descriptionSection.innerHTML = t.descriptionHtml;
+      castSection.innerHTML = t.castHtml;
+      reviewsSection.innerHTML = t.reviewsHtml;
+      backLink.innerHTML = t.back;
+      updateThemeButtonLabel();
+    }
+
+    document.body.classList.toggle('night-mode', nightMode);
+    updateLanguage();
+
+    themeButton.addEventListener('click', () => {
+      nightMode = !nightMode;
+      document.body.classList.toggle('night-mode', nightMode);
+      updateThemeButtonLabel();
+      localStorage.setItem('nightMode', nightMode);
+    });
+  </script>
+</body>
+</html>
